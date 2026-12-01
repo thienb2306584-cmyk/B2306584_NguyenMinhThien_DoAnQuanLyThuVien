@@ -1,0 +1,143 @@
+<template>
+  <div class="max-w-md mx-auto biscuit-card p-6 space-y-5">
+    <div class="space-y-1 border-b border-[#DEC9AE] pb-3">
+      <h1 class="text-xl font-bold">Đăng nhập hệ thống</h1>
+      <p class="text-xs text-[#715842]">Chọn vai trò và nhập số điện thoại để truy cập.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 p-1 rounded bg-[#EFE0CA] border border-[#DEC9AE]">
+      <button
+        type="button"
+        @click="role = 'reader'"
+        class="py-2 text-sm rounded font-medium"
+        :class="role === 'reader' ? 'bg-[#FFFDF9] border border-[#DEC9AE] text-[#3E2C1C]' : 'text-[#715842]'"
+      >
+        Độc giả
+      </button>
+      <button
+        type="button"
+        @click="role = 'admin'"
+        class="py-2 text-sm rounded font-medium"
+        :class="role === 'admin' ? 'bg-[#FFFDF9] border border-[#DEC9AE] text-[#3E2C1C]' : 'text-[#715842]'"
+      >
+        Quản trị viên
+      </button>
+    </div>
+
+    <div
+      v-if="errorMsg"
+      class="px-3 py-2 rounded border bg-[#F3D9D4] border-[#DFB3AB] text-[#8A2E26] text-sm"
+    >
+      {{ errorMsg }}
+    </div>
+
+    <form @submit.prevent="handleLogin" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Số điện thoại</label>
+        <input
+          v-model="phone"
+          type="text"
+          placeholder="Nhập số điện thoại..."
+          class="biscuit-input w-full px-3 py-2 text-sm"
+          @input="validatePhone"
+        />
+        <p v-if="phoneError" class="text-xs text-[#8A2E26] mt-1">{{ phoneError }}</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Mật khẩu</label>
+        <div class="flex gap-2">
+          <input
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            placeholder="Nhập mật khẩu..."
+            class="biscuit-input w-full px-3 py-2 text-sm"
+          />
+          <button
+            type="button"
+            @click="showPassword = !showPassword"
+            class="biscuit-btn-secondary px-3 text-xs shrink-0"
+          >
+            {{ showPassword ? 'Ẩn' : 'Hiện' }}
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        :disabled="submitting"
+        class="biscuit-btn-primary w-full py-2.5 text-sm"
+      >
+        {{ submitting ? 'Đang xử lý...' : 'Đăng nhập' }}
+      </button>
+    </form>
+
+    <div v-if="role === 'reader'" class="text-center text-sm text-[#715842] border-t border-[#DEC9AE] pt-3">
+      Chưa có tài khoản độc giả?
+      <RouterLink to="/register" class="text-[#785531] font-medium hover:underline">
+        Đăng ký ngay
+      </RouterLink>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import http from '../api/http';
+import { useAuthStore } from '../stores/auth';
+
+const router = useRouter();
+const auth = useAuthStore();
+
+const role = ref('reader');
+const phone = ref('');
+const password = ref('');
+const showPassword = ref(false);
+const phoneError = ref('');
+const errorMsg = ref('');
+const submitting = ref(false);
+
+const PHONE_REGEX = /^(0|\+84)[0-9]{9,10}$/;
+
+const validatePhone = () => {
+  if (!phone.value.trim()) {
+    phoneError.value = '';
+    return true;
+  }
+  if (!PHONE_REGEX.test(phone.value.trim())) {
+    phoneError.value = 'Số điện thoại không hợp lệ.';
+    return false;
+  }
+  phoneError.value = '';
+  return true;
+};
+
+const handleLogin = async () => {
+  errorMsg.value = '';
+  if (!validatePhone()) return;
+  if (!phone.value.trim() || !password.value) {
+    errorMsg.value = 'Vui lòng nhập đầy đủ số điện thoại và mật khẩu.';
+    return;
+  }
+
+  submitting.value = true;
+  try {
+    const { data } = await http.post('/auth/login', {
+      SoDienThoai: phone.value.trim(),
+      MatKhau: password.value,
+      role: role.value
+    });
+    auth.setSession(data.token, data.role, data.user);
+    if (data.role === 'admin') {
+      router.push('/admin');
+    } else {
+      router.push('/');
+    }
+  } catch (error) {
+    errorMsg.value = error.response?.data?.message || 'Đăng nhập thất bại.';
+  } finally {
+    submitting.value = false;
+  }
+};
+</script>
