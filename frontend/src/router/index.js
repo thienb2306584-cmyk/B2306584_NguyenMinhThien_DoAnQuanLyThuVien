@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import PublicLayout from '../layouts/PublicLayout.vue';
+import AdminLayout from '../layouts/AdminLayout.vue';
 import HomeView from '../views/HomeView.vue';
 import BooksView from '../views/BooksView.vue';
 import BookDetailView from '../views/BookDetailView.vue';
@@ -12,6 +13,14 @@ import HistoryView from '../views/HistoryView.vue';
 import AboutView from '../views/AboutView.vue';
 import ContactView from '../views/ContactView.vue';
 import NotFoundView from '../views/NotFoundView.vue';
+import AdminDashboardView from '../views/admin/AdminDashboardView.vue';
+import AdminBooksView from '../views/admin/AdminBooksView.vue';
+import AdminCategoriesView from '../views/admin/AdminCategoriesView.vue';
+import AdminPublishersView from '../views/admin/AdminPublishersView.vue';
+import AdminReadersView from '../views/admin/AdminReadersView.vue';
+import AdminBorrowsView from '../views/admin/AdminBorrowsView.vue';
+import AdminSettingsView from '../views/admin/AdminSettingsView.vue';
+import AdminProfileView from '../views/admin/AdminProfileView.vue';
 
 const routes = [
   {
@@ -29,6 +38,21 @@ const routes = [
       { path: 'cart', name: 'cart', component: CartView, meta: { requiresReader: true } },
       { path: 'history', name: 'history', component: HistoryView, meta: { requiresReader: true } },
       { path: ':pathMatch(.*)*', name: 'not-found', component: NotFoundView }
+    ]
+  },
+  {
+    path: '/admin',
+    component: AdminLayout,
+    meta: { requiresAdmin: true },
+    children: [
+      { path: '', name: 'admin-dashboard', component: AdminDashboardView },
+      { path: 'books', name: 'admin-books', component: AdminBooksView },
+      { path: 'categories', name: 'admin-categories', component: AdminCategoriesView },
+      { path: 'publishers', name: 'admin-publishers', component: AdminPublishersView },
+      { path: 'readers', name: 'admin-readers', component: AdminReadersView },
+      { path: 'borrows', name: 'admin-borrows', component: AdminBorrowsView },
+      { path: 'settings', name: 'admin-settings', component: AdminSettingsView },
+      { path: 'profile', name: 'admin-profile', component: AdminProfileView }
     ]
   }
 ];
