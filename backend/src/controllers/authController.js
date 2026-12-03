@@ -64,7 +64,36 @@ export const registerReader = async (req, res) => {
     return res.status(500).json({ message: 'Lỗi máy chủ khi đăng ký tài khoản.' });
   }
 };
+export const adminLogin = async (req, res) => {
+  try {
+    const { SoDienThoai, MatKhau, role } = req.body;
+    if (!SoDienThoai || !MatKhau) {
+      return res.status(400).json({ message: 'Vui lòng nhập số điện thoại và mật khẩu.' });
+    }
 
+    if (!PHONE_REGEX.test(SoDienThoai.trim())) {
+      return res.status(400).json({ message: 'Số điện thoại không hợp lệ.' });
+    }
+    if (role !== 'admin') {
+      return res.status(400).json({ message: 'Yêu cầu nhập tài khoản admin.' });
+    }
+    const staff = await NhanVien.findOne({ SoDienThoai: SoDienThoai.trim() });
+    if (!staff) {
+      return res.status(401).json({ message: 'Số điện thoại hoặc mật khẩu không chính xác.' });
+    }
+    const isMatch = await bcrypt.compare(MatKhau, staff.Password);
+    if (!isMatch) {
+      return res.status(401).json({ message: 'Số điện thoại hoặc mật khẩu không chính xác.' });
+    }
+    const token = signToken(staff._id.toString(), 'admin');
+    const staffObj = staff.toJSON();
+    delete staffObj.Password;
+    return res.json({ token, role: 'admin', user: staffObj });
+
+  } catch (error) {
+    return res.status(500).json({ message: 'Lỗi máy chủ khi đăng nhập.' });
+  }
+}
 export const login = async (req, res) => {
   try {
     const { SoDienThoai, MatKhau, role } = req.body;
@@ -78,18 +107,7 @@ export const login = async (req, res) => {
     }
 
     if (role === 'admin') {
-      const staff = await NhanVien.findOne({ SoDienThoai: SoDienThoai.trim() });
-      if (!staff) {
-        return res.status(401).json({ message: 'Số điện thoại hoặc mật khẩu không chính xác.' });
-      }
-      const isMatch = await bcrypt.compare(MatKhau, staff.Password);
-      if (!isMatch) {
-        return res.status(401).json({ message: 'Số điện thoại hoặc mật khẩu không chính xác.' });
-      }
-      const token = signToken(staff._id.toString(), 'admin');
-      const staffObj = staff.toJSON();
-      delete staffObj.Password;
-      return res.json({ token, role: 'admin', user: staffObj });
+      return res.status(400).json({ message: 'Không tồn tại tài khoản admin.' });
     }
 
     const reader = await DocGia.findOne({ SoDienThoai: SoDienThoai.trim() });

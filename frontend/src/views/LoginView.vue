@@ -2,28 +2,7 @@
   <div class="max-w-md mx-auto biscuit-card p-6 space-y-5">
     <div class="space-y-1 border-b border-[#DEC9AE] pb-3">
       <h1 class="text-xl font-bold">Đăng nhập hệ thống</h1>
-      <p class="text-xs text-[#715842]">Chọn vai trò và nhập số điện thoại để truy cập.</p>
     </div>
-
-    <div class="grid grid-cols-2 gap-2 p-1 rounded bg-[#EFE0CA] border border-[#DEC9AE]">
-      <button
-        type="button"
-        @click="role = 'reader'"
-        class="py-2 text-sm rounded font-medium"
-        :class="role === 'reader' ? 'bg-[#FFFDF9] border border-[#DEC9AE] text-[#3E2C1C]' : 'text-[#715842]'"
-      >
-        Độc giả
-      </button>
-      <button
-        type="button"
-        @click="role = 'admin'"
-        class="py-2 text-sm rounded font-medium"
-        :class="role === 'admin' ? 'bg-[#FFFDF9] border border-[#DEC9AE] text-[#3E2C1C]' : 'text-[#715842]'"
-      >
-        Quản trị viên
-      </button>
-    </div>
-
     <div
       v-if="errorMsg"
       class="px-3 py-2 rounded border bg-[#F3D9D4] border-[#DFB3AB] text-[#8A2E26] text-sm"

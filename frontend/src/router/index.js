@@ -21,7 +21,7 @@ import AdminReadersView from '../views/admin/AdminReadersView.vue';
 import AdminBorrowsView from '../views/admin/AdminBorrowsView.vue';
 import AdminSettingsView from '../views/admin/AdminSettingsView.vue';
 import AdminProfileView from '../views/admin/AdminProfileView.vue';
-
+import AdminLoginView from '../views/admin/AdminLoginView.vue';
 const routes = [
   {
     path: '/',
@@ -39,6 +39,9 @@ const routes = [
       { path: 'history', name: 'history', component: HistoryView, meta: { requiresReader: true } },
       { path: ':pathMatch(.*)*', name: 'not-found', component: NotFoundView }
     ]
+  },
+  {
+    path: '/admin/login', name: 'admin-login', component: AdminLoginView, meta: { guestOnly: true }
   },
   {
     path: '/admin',
@@ -71,7 +74,7 @@ router.beforeEach((to, from, next) => {
     return next('/login');
   }
   if (to.meta.requiresAdmin && !auth.isAdmin) {
-    return next('/login');
+    return next('/admin/login');
   }
   return next();
 });

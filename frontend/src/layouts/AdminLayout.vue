@@ -63,6 +63,6 @@ const navItems = [
 
 const handleLogout = () => {
   auth.logout();
-  router.push('/login');
+  router.push('/admin/login');
 };
 </script>
