@@ -10,7 +10,7 @@
 
 ## Cấu trúc thư mục
 
-- `backend/`: RESTful API, models Mongoose (`DOCGIA`, `NHANVIEN`, `SACH`, `NHAXUATBAN`, `THE_LOAI`, `THEODOIMUONSACH`, `BINH_LUAN`, `CAIDAT`, `LIENHE`) và dữ liệu mẫu (`src/seed/seedData.js`)
+- `backend/`: RESTful API, models Mongoose (`DOCGIA`, `NHANVIEN`, `SACH`, `NHAXUATBAN`, `THE_LOAI`, `THEODOIMUONSACH`, `BINH_LUAN`, `CAIDAT`) và dữ liệu mẫu (`src/seed/seedData.js`)
 - `frontend/`: Ứng dụng SPA Vue 3 dành cho Người dùng vãng lai, Độc giả và Quản trị viên
 
 ## Cài đặt và Khởi chạy
