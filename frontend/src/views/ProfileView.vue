@@ -1,7 +1,8 @@
 <template>
   <div class="max-w-3xl mx-auto space-y-6">
-    <h1 class="text-xl font-bold border-b border-[#DEC9AE] pb-2">Hồ sơ cá nhân Độc giả</h1>
+    <h1 class="text-xl font-bold border-b border-[#DEC9AE] pb-3">Hồ sơ cá nhân Độc giả</h1>
 
+    <!-- Thẻ thông tin tóm tắt + Avatar + Điểm uy tín -->
     <section class="biscuit-panel p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <div class="w-16 h-16 rounded-full border border-[#DEC9AE] bg-[#FFFDF9] overflow-hidden flex items-center justify-center shrink-0">
@@ -42,21 +43,51 @@
       </div>
     </section>
 
+    <!-- Thông báo chung theo tab đang chọn -->
     <div
-      v-if="profileNotice"
+      v-if="currentNotice"
       class="px-4 py-2.5 rounded border text-sm"
       :class="
-        profileNoticeType === 'error'
+        currentNoticeType === 'error'
           ? 'bg-[#F3D9D4] border-[#DFB3AB] text-[#8A2E26]'
           : 'bg-[#E2EDD9] border-[#BBD0AA] text-[#2F5B27]'
       "
     >
-      {{ profileNotice }}
+      {{ currentNotice }}
     </div>
 
-    <section class="biscuit-card p-5 space-y-4">
-      <h2 class="text-base font-semibold border-b border-[#DEC9AE] pb-2">Cập nhật thông tin</h2>
-      <form @submit.prevent="saveProfile" class="space-y-4">
+    <!-- Khung gộp 2 chức năng với thanh chuyển Tab -->
+    <section class="biscuit-card overflow-hidden">
+      <!-- Thanh Tab chuyển đổi -->
+      <div class="flex border-b border-[#DEC9AE] bg-[#EFE0CA]/60">
+        <button
+          type="button"
+          @click="switchTab('profile')"
+          class="flex-1 py-3 px-4 text-sm font-semibold text-center transition-colors cursor-pointer border-b-2"
+          :class="
+            activeTab === 'profile'
+              ? 'bg-[#FFFDF9] text-[#3E2C1C] border-[#B88B58]'
+              : 'text-[#715842] border-transparent hover:bg-[#EFE0CA]'
+          "
+        >
+          Cập nhật thông tin
+        </button>
+        <button
+          type="button"
+          @click="switchTab('password')"
+          class="flex-1 py-3 px-4 text-sm font-semibold text-center transition-colors cursor-pointer border-b-2"
+          :class="
+            activeTab === 'password'
+              ? 'bg-[#FFFDF9] text-[#3E2C1C] border-[#B88B58]'
+              : 'text-[#715842] border-transparent hover:bg-[#EFE0CA]'
+          "
+        >
+          Đổi mật khẩu
+        </button>
+      </div>
+
+      <!-- Nội dung Tab 1: Cập nhật thông tin -->
+      <form v-if="activeTab === 'profile'" @submit.prevent="saveProfile" class="p-5 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-medium mb-1">Họ lót</label>
@@ -68,11 +99,30 @@
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Giới tính</label>
-            <select v-model="profileForm.Phai" class="biscuit-input w-full px-3 py-2 text-sm">
-              <option value="Nam">Nam</option>
-              <option value="Nữ">Nữ</option>
-              <option value="Khác">Khác</option>
-            </select>
+            <div class="relative">
+              <select
+                v-model="profileForm.Phai"
+                class="biscuit-input w-full appearance-none pl-3 pr-9 py-2 text-sm cursor-pointer"
+              >
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#715842]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="w-4 h-4"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Ngày sinh</label>
@@ -83,30 +133,15 @@
           <label class="block text-sm font-medium mb-1">Địa chỉ</label>
           <input v-model="profileForm.DiaChi" type="text" class="biscuit-input w-full px-3 py-2 text-sm" />
         </div>
-        <div class="flex justify-end">
+        <div class="flex justify-end pt-1">
           <button type="submit" :disabled="savingProfile" class="biscuit-btn-primary px-4 py-2 text-sm">
             {{ savingProfile ? 'Đang lưu...' : 'Lưu thông tin' }}
           </button>
         </div>
       </form>
-    </section>
 
-    <section class="biscuit-card p-5 space-y-4">
-      <h2 class="text-base font-semibold border-b border-[#DEC9AE] pb-2">Đổi mật khẩu</h2>
-
-      <div
-        v-if="passwordNotice"
-        class="px-3 py-2 rounded border text-sm"
-        :class="
-          passwordNoticeType === 'error'
-            ? 'bg-[#F3D9D4] border-[#DFB3AB] text-[#8A2E26]'
-            : 'bg-[#E2EDD9] border-[#BBD0AA] text-[#2F5B27]'
-        "
-      >
-        {{ passwordNotice }}
-      </div>
-
-      <form @submit.prevent="savePassword" class="space-y-4">
+      <!-- Nội dung Tab 2: Đổi mật khẩu -->
+      <form v-else @submit.prevent="savePassword" class="p-5 space-y-4">
         <div>
           <label class="block text-sm font-medium mb-1">Mật khẩu hiện tại</label>
           <input v-model="pwdForm.matKhauCu" type="password" required class="biscuit-input w-full px-3 py-2 text-sm" />
@@ -121,7 +156,7 @@
             <input v-model="pwdForm.xacNhanMatKhauMoi" type="password" required class="biscuit-input w-full px-3 py-2 text-sm" />
           </div>
         </div>
-        <div class="flex justify-end">
+        <div class="flex justify-end pt-1">
           <button type="submit" :disabled="savingPwd" class="biscuit-btn-primary px-4 py-2 text-sm">
             {{ savingPwd ? 'Đang cập nhật...' : 'Cập nhật mật khẩu' }}
           </button>
@@ -132,12 +167,13 @@
 </template>
 
 <script setup>
-import { reactive, ref, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted } from 'vue';
 import http from '../api/http';
 import { useAuthStore } from '../stores/auth';
 import { formatDateInput } from '../utils/format';
 
 const auth = useAuthStore();
+const activeTab = ref('profile');
 
 const profileForm = reactive({
   HoLot: '',
@@ -162,6 +198,20 @@ const profileNoticeType = ref('success');
 const passwordNotice = ref('');
 const passwordNoticeType = ref('success');
 
+const currentNotice = computed(() =>
+  activeTab.value === 'profile' ? profileNotice.value : passwordNotice.value
+);
+
+const currentNoticeType = computed(() =>
+  activeTab.value === 'profile' ? profileNoticeType.value : passwordNoticeType.value
+);
+
+const switchTab = (tab) => {
+  activeTab.value = tab;
+  profileNotice.value = '';
+  passwordNotice.value = '';
+};
+
 const syncFormFromUser = () => {
   if (!auth.user) return;
   profileForm.HoLot = auth.user.HoLot || '';
@@ -176,6 +226,7 @@ const onAvatarSelect = (e) => {
   if (!file) return;
   avatarFile.value = file;
   avatarPreview.value = URL.createObjectURL(file);
+  activeTab.value = 'profile';
 };
 
 const saveProfile = async () => {

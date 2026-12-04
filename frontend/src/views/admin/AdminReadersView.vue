@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEC9AE] pb-3">
-      <h1 class="text-xl font-bold">Quản lý Độc giả ({{ readers.length }})</h1>
+      <h1 class="text-xl font-bold">Quản lý Độc giả</h1>
     </div>
 
     <div
@@ -20,10 +20,30 @@
       <input
         v-model="search"
         type="text"
-        placeholder="Tìm theo họ tên hoặc số điện thoại..."
+        placeholder="Tìm kiếm tên nhà xuất bản..."
         class="biscuit-input px-3 py-2 text-sm flex-1"
-        @input="loadReaders"
+        @keyup.enter="loadReaders"
       />
+      <button
+        type="button"
+        @click="loadReaders"
+        class="biscuit-btn-secondary inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 text-sm"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="w-4 h-4 shrink-0 lucide lucide-search-icon lucide-search"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" />
+        </svg>
+        <span>Tìm kiếm</span>
+      </button>
     </div>
 
     <div class="biscuit-card overflow-x-auto">
@@ -65,13 +85,14 @@
             </td>
             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
               <button type="button" @click="openEdit(reader)" class="text-xs text-[#785531] hover:underline">
-                Sửa
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-pen-icon lucide-pen"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
               </button>
               <button type="button" @click="toggleStatus(reader._id)" class="text-xs text-[#533B22] hover:underline">
-                {{ reader.TrangThai ? 'Khóa' : 'Mở khóa' }}
+                <svg v-if ='reader.TrangThai' xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-lock-icon lucide-lock"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-lock-open-icon lucide-lock-open"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
               </button>
               <button type="button" @click="removeReader(reader._id)" class="text-xs text-[#8A2E26] hover:underline">
-                Xóa
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-trash-icon lucide-trash"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
             </td>
           </tr>
@@ -79,7 +100,7 @@
       </table>
     </div>
 
-    <div v-if="showModal" class="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50">
+    <div v-if="showModal" class="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50 !mt-0">
       <div class="biscuit-card max-w-lg w-full p-5 space-y-4">
         <h2 class="text-base font-bold">Chỉnh sửa thông tin Độc giả</h2>
         <form @submit.prevent="saveReader" class="space-y-3">

@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-3xl space-y-5">
+  <div class="space-y-5">
     <h1 class="text-xl font-bold border-b border-[#DEC9AE] pb-3">Cài đặt quy định thư viện</h1>
 
     <div
@@ -14,8 +14,8 @@
       {{ notice }}
     </div>
 
-    <form @submit.prevent="saveSettings" class="biscuit-card p-6 space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form @submit.prevent="saveSettings" class="biscuit-card p-6 space-y-4 max-w-3xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
         <div>
           <label class="block text-sm font-medium mb-1">Thời gian mượn tối đa (ngày)</label>
           <input v-model.number="form.thoiGianMuonToiDa" type="number" min="1" required class="biscuit-input w-full px-3 py-2 text-sm" />

@@ -36,34 +36,65 @@
           <label class="block text-xs font-semibold uppercase text-[#715842] mb-1">
             Nhà xuất bản
           </label>
-          <select
-            v-model="filters.maNXB"
-            class="biscuit-input w-full px-3 py-2 text-sm"
-            @change="loadBooks"
-          >
-            <option value="">Tất cả nhà xuất bản</option>
-            <option v-for="pub in publishers" :key="pub._id" :value="pub._id">
-              {{ pub.TenNXB }}
-            </option>
-          </select>
+          <div class="relative">
+            <select
+              v-model="filters.maNXB"
+              class="biscuit-input w-full appearance-none pl-3 pr-9 py-2 text-sm cursor-pointer"
+              @change="loadBooks"
+            >
+              <option value="">Tất cả nhà xuất bản</option>
+              <option v-for="pub in publishers" :key="pub._id" :value="pub._id">
+                {{ pub.TenNXB }}
+              </option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#715842]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-4 h-4"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase text-[#715842] mb-1">
             Thể loại
           </label>
-          <select
-            v-model="filters.maLoai"
-            class="biscuit-input w-full px-3 py-2 text-sm"
-            @change="loadBooks"
-          >
-            <option value="">Tất cả thể loại</option>
-            <option v-for="cat in categories" :key="cat._id" :value="cat._id">
-              {{ cat.TenLoai }}
-            </option>
-          </select>
+          <div class="relative">
+            <select
+              v-model="filters.maLoai"
+              class="biscuit-input w-full appearance-none pl-3 pr-9 py-2 text-sm cursor-pointer"
+              @change="loadBooks"
+            >
+              <option value="">Tất cả thể loại</option>
+              <option v-for="cat in categories" :key="cat._id" :value="cat._id">
+                {{ cat.TenLoai }}
+              </option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-[#715842]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="w-4 h-4"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+          </div>
         </div>
-
         <button
           type="button"
           @click="resetFilters"

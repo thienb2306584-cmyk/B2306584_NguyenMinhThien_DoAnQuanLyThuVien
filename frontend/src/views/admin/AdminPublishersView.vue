@@ -2,9 +2,26 @@
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEC9AE] pb-3">
       <h1 class="text-xl font-bold">Quản lý nhà xuất bản</h1>
-      <button type="button" @click="openCreate" class="biscuit-btn-primary px-4 py-1.5 text-sm">
-        + Thêm nhà xuất bản
-      </button>
+        <button
+          type="button"
+          @click="openCreate"
+          class="biscuit-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 text-sm"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="w-4 h-4 shrink-0"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+          <span>Thêm nhà xuất bản</span>
+        </button>
     </div>
 
     <div
@@ -25,8 +42,28 @@
         type="text"
         placeholder="Tìm kiếm tên nhà xuất bản..."
         class="biscuit-input px-3 py-2 text-sm flex-1"
-        @input="loadPublishers"
+        @keyup.enter="loadPublishers"
       />
+      <button
+        type="button"
+        @click="loadPublishers"
+        class="biscuit-btn-secondary inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 text-sm"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="w-4 h-4 shrink-0 lucide lucide-search-icon lucide-search"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" />
+        </svg>
+        <span>Tìm kiếm</span>
+      </button>
     </div>
 
     <div class="biscuit-card overflow-x-auto">
@@ -46,10 +83,10 @@
             <td class="px-4 py-3 text-[#715842]">{{ pub.DiaChi || '-' }}</td>
             <td class="px-4 py-3 text-right space-x-3">
               <button type="button" @click="openEdit(pub)" class="text-xs text-[#785531] hover:underline">
-                Sửa
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-pen-icon lucide-pen"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
               </button>
               <button type="button" @click="removePublisher(pub._id)" class="text-xs text-[#8A2E26] hover:underline">
-                Xóa
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 lucide lucide-trash-icon lucide-trash"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
             </td>
           </tr>
@@ -57,7 +94,7 @@
       </table>
     </div>
 
-    <div v-if="showModal" class="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50">
+    <div v-if="showModal" class="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50 !mt-0">
       <div class="biscuit-card max-w-md w-full p-5 space-y-4">
         <h2 class="text-base font-bold">{{ editingId ? 'Chỉnh sửa nhà xuất bản' : 'Thêm nhà xuất bản mới' }}</h2>
         <div
